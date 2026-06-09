@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026 Summer Las Vegas Poker Events</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title-row">
+        <h1>2026 Summer Las Vegas Poker Events</h1>
+        <button class="icon-button" id="refresh" type="button" title="Reload data" aria-label="Reload data">↻</button>
+      </div>
+      <div class="summary" aria-live="polite">
+        <strong id="event-count">0 events</strong>
+        <span id="buyin-total">$0 total buy-ins</span>
+        <button class="export-button" id="print-export" type="button">Export</button>
+        <button class="close-button" id="clear-all" type="button" title="Reset filters" aria-label="Reset filters">×</button>
+      </div>
+    </header>
+
+    <nav class="quick-tabs" aria-label="Game shortcuts">
+      <button class="tab is-active" data-category="ALL" type="button">All</button>
+      <button class="tab" data-category="NLHE" type="button">NLHE</button>
+      <button class="tab" data-category="PLO" type="button">PLO</button>
+      <button class="tab" data-category="MIXED" type="button">Mixed</button>
+      <button class="tab" data-category="SENIORS" type="button">Seniors</button>
+      <button class="tab" data-category="WOMENS" type="button">Womens</button>
+    </nav>
+
+    <section class="filters" aria-label="Set filters">
+      <div class="filter-title">Set Filters</div>
+      <div class="filter-grid">
+        <label>
+          <span>Date range</span>
+          <div class="split-control">
+            <input id="date-from" type="date">
+            <input id="date-to" type="date">
+          </div>
+        </label>
+        <label>
+          <span>Time of day</span>
+          <select id="time-of-day"></select>
+        </label>
+        <label>
+          <span>Start time</span>
+          <select id="start-time"></select>
+        </label>
+        <label>
+          <span>Casino</span>
+          <select id="casino"></select>
+        </label>
+        <label>
+          <span>Days of tournament</span>
+          <select id="days"></select>
+        </label>
+        <label>
+          <span>Event type</span>
+          <select id="event-type"></select>
+        </label>
+        <label>
+          <span>Game</span>
+          <select id="game"></select>
+        </label>
+        <label>
+          <span>Buy-in range</span>
+          <select id="buyin-range"></select>
+        </label>
+        <label>
+          <span>Special</span>
+          <select id="special"></select>
+        </label>
+        <label>
+          <span>Late registration</span>
+          <select id="late-registration"></select>
+        </label>
+        <label>
+          <span>Re-entries</span>
+          <select id="re-entry"></select>
+        </label>
+        <label>
+          <span>Blind levels (min)</span>
+          <select id="blind-levels"></select>
+        </label>
+        <label>
+          <span>S-point range</span>
+          <select id="spoints-range"></select>
+        </label>
+        <label>
+          <span>Starting stack</span>
+          <select id="stack-range"></select>
+        </label>
+        <label>
+          <span>Rake</span>
+          <select id="rake-range"></select>
+        </label>
+        <label class="toggle-filter">
+          <span>Restarts</span>
+          <button id="hide-restarts" class="pill-toggle" type="button" aria-pressed="false">Show restarts</button>
+        </label>
+      </div>
+    </section>
+
+    <p class="notice">Schedules/structures are subject to change. Check with venue to confirm. Rows in red are above the selected date range average rake (<strong id="average-rake">0.0%</strong>).</p>
+
+    <main class="table-shell">
+      <table id="events-table">
+        <thead>
+          <tr>
+            <th><input id="select-visible" type="checkbox" title="Select visible events"></th>
+            <th data-sort="date">Date</th>
+            <th data-sort="startMinutes">Start time</th>
+            <th data-sort="casino">Casino</th>
+            <th data-sort="event">Event</th>
+            <th data-sort="game">Game</th>
+            <th data-sort="buyIn">Buy-in</th>
+            <th data-sort="blindLevelMin">Blind levels</th>
+            <th data-sort="startingStack">Starting stack</th>
+            <th data-sort="sPoints">S-pnts</th>
+            <th data-sort="rakePct">Rake %</th>
+            <th data-sort="guaranteeAmount">Guarantee</th>
+            <th>Info</th>
+          </tr>
+        </thead>
+        <tbody id="event-rows"></tbody>
+      </table>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden>No events match the current filters.</div>
+    </main>
+
+    <footer class="selection-bar" id="selection-bar">
+      <span><strong id="selected-count">0</strong> selected</span>
+      <button id="selected-only" type="button">Selected Only</button>
+      <button id="clear-selection" type="button">Clear</button>
+      <button id="export-selected" type="button">Export CSV</button>
+    </footer>
+
+    <dialog id="export-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">x</button>
+      </form>
+      <h2>Export events</h2>
+      <p id="export-summary"></p>
+      <div class="export-actions">
+        <button id="export-selected-dialog" type="button">Export selected CSV</button>
+        <button id="export-visible-dialog" type="button">Export visible CSV</button>
+      </div>
+    </dialog>
+
+    <dialog id="detail-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">x</button>
+      </form>
+      <h2 id="detail-title"></h2>
+      <dl id="detail-list"></dl>
+      <p id="detail-notes"></p>
+      <a id="structure-link" target="_blank" rel="noopener">Open structure URL</a>
+    </dialog>
+
+    <script src="data-source.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
